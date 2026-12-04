@@ -8,6 +8,7 @@ export class InventoryPage {
   readonly productsNames: Locator;
   readonly productsPrices: Locator;
   readonly addToCartButtons: Locator;
+  readonly sortContainer: Locator;
 
   constructor(private page: Page) {
     this.sideMenu = new SideMenu(page);
@@ -15,8 +16,23 @@ export class InventoryPage {
     this.productsNames = page.locator('[data-test="inventory-item-name"]');
     this.productsPrices = page.locator('[data-test="inventory-item-price"]');
     this.addToCartButtons = page.getByRole("button", { name: "Add to cart" });
+    this.sortContainer = page.locator('[data-test="product-sort-container"]');
   }
   async open(): Promise<void> {
     await this.page.goto(InventoryPage.path);
+  }
+
+  async sortProducts(order: "az" | "za" | "lohi" | "hilo"): Promise<void> {
+    await this.sortContainer.selectOption(order);
+  }
+
+  private productCard(name: string): Locator {
+    return this.products.filter({ hasText: name });
+  }
+
+  async openProduct(name: string): Promise<void> {
+    await this.productCard(name)
+      .locator('[data-test="inventory-item-name"]')
+      .click();
   }
 }

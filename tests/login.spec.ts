@@ -18,8 +18,6 @@ test.describe("Login to saucedemo", () => {
   });
 
   test("Login with correct data", async ({ page }) => {
-    // Arrange
-
     // Act
     await loginPage.login(loginData.login.username, loginData.login.password);
     // Assert
