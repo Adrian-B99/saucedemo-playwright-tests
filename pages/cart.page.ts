@@ -6,6 +6,7 @@ export class CartPage {
   readonly sideMenu: SideMenu;
   readonly continueShoppingButton: Locator;
   readonly checkoutButton: Locator;
+  readonly products: Locator;
   readonly removeButton: Locator;
   readonly cartProducts: Locator;
   readonly productNames: Locator;
@@ -15,8 +16,19 @@ export class CartPage {
       '[data-test="continue-shopping"]',
     );
     this.checkoutButton = page.locator('[data-test="checkout"]');
+    this.products = page.locator('[data-test="inventory-item"]');
     this.removeButton = page.getByRole("button", { name: "Remove" });
     this.cartProducts = page.locator('[data-test="inventory-item"]');
     this.productNames = page.locator('[data-test="inventory-item-name"]');
+  }
+
+  private productCardInside(name: string): Locator {
+    return this.products.filter({ hasText: name });
+  }
+
+  async removeFromCartInside(name: string): Promise<void> {
+    await this.productCardInside(name)
+      .getByRole("button", { name: "Remove" })
+      .click();
   }
 }
