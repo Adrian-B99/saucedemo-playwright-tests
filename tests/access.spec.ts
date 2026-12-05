@@ -1,10 +1,7 @@
-import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/login.page";
+import { test, expect } from "../fixtures/fixtures";
 import { InventoryPage } from "../pages/inventory.page";
 
-test("Access inventory page without login", async ({ page }) => {
-  // Arrange
-  const loginPage = new LoginPage(page);
+test("Access inventory page without login", async ({ page, loginPage }) => {
   // Act
   await page.goto(InventoryPage.path);
   //Assert

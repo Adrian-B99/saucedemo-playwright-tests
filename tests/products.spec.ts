@@ -62,9 +62,12 @@ test("Sort by price low to high", async ({ loggedInInventoryPage }) => {
   );
 });
 
-test("Open product details", async ({ loggedInInventoryPage, page }) => {
+test("Open product details", async ({
+  loggedInInventoryPage,
+  page,
+  productDetailsPage,
+}) => {
   // Arrange
-  const productDetailsPage = new ProductDetailsPage(page);
   const product = products[0];
 
   // Act
