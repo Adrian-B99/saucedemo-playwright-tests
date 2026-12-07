@@ -4,6 +4,9 @@ import { InventoryPage } from "../pages/inventory.page";
 import { ProductDetailsPage } from "../pages/product-details.page";
 import { loginData } from "../test-data/login.data";
 import { CartPage } from "../pages/cart.page";
+import { CheckoutInfoPage } from "../pages/checkout-information.page";
+import { CheckoutOverviewPage } from "../pages/checkout-overview.page";
+import { CheckoutCompletePage } from "../pages/checkout-complete.page";
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -11,6 +14,9 @@ type Fixtures = {
   productDetailsPage: ProductDetailsPage;
   loggedInInventoryPage: InventoryPage;
   cartPage: CartPage;
+  checkoutInfoPage: CheckoutInfoPage;
+  checkoutOverviewPage: CheckoutOverviewPage;
+  checkoutCompletePage: CheckoutCompletePage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -35,6 +41,18 @@ export const test = base.extend<Fixtures>({
 
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+
+  checkoutInfoPage: async ({ page }, use) => {
+    await use(new CheckoutInfoPage(page));
+  },
+
+  checkoutOverviewPage: async ({ page }, use) => {
+    await use(new CheckoutOverviewPage(page));
+  },
+
+  checkoutCompletePage: async ({ page }, use) => {
+    await use(new CheckoutCompletePage(page));
   },
 });
 
