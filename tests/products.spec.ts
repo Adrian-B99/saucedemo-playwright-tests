@@ -74,6 +74,7 @@ test("Open product details", async ({
   await loggedInInventoryPage.openProduct(product.name);
 
   // Assert
+  await expect(productDetailsPage.backToProductsButton).toBeVisible();
   await expect(page).toHaveURL(ProductDetailsPage.path(product.id));
   await expect(productDetailsPage.name).toHaveText(product.name);
   await expect(productDetailsPage.price).toHaveText(`$${product.price}`);

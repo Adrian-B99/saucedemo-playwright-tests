@@ -127,6 +127,7 @@ test("Add product from product details page", async ({
   // Arrange
   const product = products[0];
   await loggedInInventoryPage.openProduct(product.name);
+  await expect(productDetailsPage.backToProductsButton).toBeVisible();
   await expect(page).toHaveURL(ProductDetailsPage.path(product.id));
   await expect(productDetailsPage.name).toHaveText(product.name);
   // Act
